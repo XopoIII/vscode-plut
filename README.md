@@ -10,14 +10,13 @@ style, `luau-lsp` checks types, and Plut owns the trust boundary. They run toget
 
 ## Install
 
-From a release, until the Marketplace listing is live:
+The extension is installed from a file; it is not on the Visual Studio Marketplace.
+Download `plut.vsix` from the [latest release](https://github.com/XopoIII/vscode-plut/releases/latest)
+and run:
 
 ```sh
 code --install-extension plut.vsix
 ```
-
-Download `plut.vsix` from the [latest release](https://github.com/XopoIII/vscode-plut/releases/latest)
-first. The workflow attaches it to every tag.
 
 Then:
 

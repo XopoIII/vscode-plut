@@ -2,7 +2,7 @@
 	"name": "plut",
 	"displayName": "Plut",
 	"description": "Security analysis for Luau and Roblox: client-to-server trust boundary findings in the editor.",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"publisher": "XopoIII",
 	"license": "MIT",
 	"repository": {
