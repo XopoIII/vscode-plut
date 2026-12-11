@@ -9,6 +9,10 @@
 		"type": "git",
 		"url": "https://github.com/XopoIII/vscode-plut"
 	},
+	"homepage": "https://github.com/XopoIII/vscode-plut#readme",
+	"bugs": {
+		"url": "https://github.com/XopoIII/vscode-plut/issues"
+	},
 	"engines": {
 		"vscode": "^1.150.0"
 	},
