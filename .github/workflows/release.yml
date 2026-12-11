@@ -12,6 +12,9 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -39,13 +42,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: Publish to the Visual Studio Marketplace
-        if: ${{ secrets.VSCE_PAT != '' }}
+        if: env.VSCE_PAT != ''
         run: npx --yes @vscode/vsce publish --packagePath plut.vsix
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
 
       - name: Publish to Open VSX
-        if: ${{ secrets.OVSX_PAT != '' }}
+        if: env.OVSX_PAT != ''
         run: npx --yes ovsx publish plut.vsix
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
