@@ -10,9 +10,19 @@ style, `luau-lsp` checks types, and Plut owns the trust boundary. They run toget
 
 ## Install
 
-1. Install the extension.
-2. Open a Roblox or Luau project.
-3. The extension finds `plut` on `PATH` or downloads the latest release into its storage.
+From a release, until the Marketplace listing is live:
+
+```sh
+code --install-extension plut.vsix
+```
+
+Download `plut.vsix` from the [latest release](https://github.com/XopoIII/vscode-plut/releases/latest)
+first. The workflow attaches it to every tag.
+
+Then:
+
+1. Open a Roblox or Luau project.
+2. The extension finds `plut` on `PATH` or downloads the latest release into its storage.
 
 A GUI-launched editor does not always inherit the shell `PATH`, so the download is the
 default for most machines. Set `plut.server.path` to use a binary you installed yourself,
