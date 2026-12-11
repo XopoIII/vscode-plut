@@ -1,0 +1,107 @@
+{
+	"name": "plut",
+	"displayName": "Plut",
+	"description": "Security analysis for Luau and Roblox: client-to-server trust boundary findings in the editor.",
+	"version": "0.1.0",
+	"publisher": "XopoIII",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/XopoIII/vscode-plut"
+	},
+	"engines": {
+		"vscode": "^1.150.0"
+	},
+	"categories": [
+		"Linters",
+		"Programming Languages"
+	],
+	"keywords": [
+		"luau",
+		"roblox",
+		"roblox-security",
+		"security",
+		"static analysis",
+		"taint analysis",
+		"remote event"
+	],
+	"activationEvents": [
+		"onLanguage:luau",
+		"workspaceContains:**/*.luau",
+		"workspaceContains:**/*.project.json"
+	],
+	"main": "./dist/extension.js",
+	"contributes": {
+		"languages": [
+			{
+				"id": "luau",
+				"aliases": [
+					"Luau",
+					"luau"
+				],
+				"extensions": [
+					".luau"
+				]
+			}
+		],
+		"commands": [
+			{
+				"command": "plut.restart",
+				"title": "Plut: Restart the language server"
+			},
+			{
+				"command": "plut.scan",
+				"title": "Plut: Scan the project"
+			},
+			{
+				"command": "plut.install",
+				"title": "Plut: Install the CLI"
+			}
+		],
+		"configuration": {
+			"title": "Plut",
+			"properties": {
+				"plut.server.path": {
+					"type": "string",
+					"default": "",
+					"description": "Path to the plut binary. Empty means the extension looks on PATH and then downloads a release."
+				},
+				"plut.server.version": {
+					"type": "string",
+					"default": "latest",
+					"description": "Release tag to download, or latest. Pin it to keep every machine on the same analyzer."
+				},
+				"plut.server.autoDownload": {
+					"type": "boolean",
+					"default": true,
+					"description": "Download the release binary into the extension storage when plut is not on PATH. The archive is checked against the release SHA-256."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"build": "node esbuild.mjs",
+		"build:lib": "node esbuild.mjs --lib",
+		"watch": "node esbuild.mjs --watch",
+		"typecheck": "tsc --noEmit",
+		"lint": "biome lint .",
+		"format": "biome format --write .",
+		"check": "biome check .",
+		"check:write": "biome check --write .",
+		"ci": "biome ci .",
+		"smoke": "npm run build:lib && node scripts/smoke.mjs",
+		"verify": "npm run ci && npm run typecheck && npm run build",
+		"package": "vsce package"
+	},
+	"dependencies": {
+		"tar": "^8.1.7",
+		"vscode-languageclient": "^12.0.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.10",
+		"@types/node": "^26.6.12",
+		"@types/vscode": "^1.150.0",
+		"esbuild": "^0.28.2",
+		"typescript": "^7.0.2"
+	}
+}

@@ -1,0 +1,12 @@
+.github/**
+.vscode/**
+src/**
+scripts/**
+node_modules/**
+**/*.map
+dist/lib.mjs
+biome.json
+tsconfig.json
+esbuild.mjs
+.gitignore
+*.vsix

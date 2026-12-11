@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint and format
+        run: npm run ci
+
+      - name: Typecheck and build
+        run: npm run verify
+
+      - name: Smoke the release download
+        run: npm run smoke
+
+      - name: Package
+        run: npx --yes @vscode/vsce package --out plut.vsix
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plut-vsix
+          path: plut.vsix
